@@ -16,9 +16,9 @@ export const projects = [
   {
     "slug": "cirgent",
     "name": "CIRGENT",
-    "cover": "/gallery/media/projects/cirgent/cover.webp",
-    "coverPoster": "/gallery/media/projects/cirgent/cover.webp",
-    "coverAlt": "CIRGENT의 회로 검토를 표현한 합성 보드 설명도"
+    "cover": "/gallery/media/gallery/cirgent.gif",
+    "coverPoster": "/gallery/media/gallery/cirgent.webp",
+    "coverAlt": "CIRGENT의 회로 검증 소개 랜딩"
   },
   {
     "slug": "neoulteo",
