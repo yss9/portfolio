@@ -24,7 +24,6 @@ button, select { font-family: inherit }
   white-space: nowrap;
 }
 
-@view-transition { navigation: auto }
 @media (prefers-reduced-motion: no-preference) {
   .project-card[data-entering] { view-transition-name: project-cover }
   .graphics-ready .project-card[data-entering] img { opacity: 1 }
