@@ -116,6 +116,11 @@ function DemoView({
         </div>
         <h3>{item.title}</h3>
         <p>{item.caption}</p>
+        {project.slug === "aws-deploy" && (
+          <a href={item.image} target="_blank" rel="noopener noreferrer" aria-label={item.title + " 원본 크기로 보기 (새 탭)"}>
+            원본 크기로 보기 ↗
+          </a>
+        )}
         {item.video && (
           <small>
             {failed === item.video
@@ -390,7 +395,8 @@ export default function ProjectApp({
       >
         <TabsList className="project-tabs" aria-label="프로젝트 상세">
           {tabs.map((id) => {
-            const { title, icon: Icon } = tabInfo[id];
+            const { icon: Icon } = tabInfo[id];
+            const title = id === "demo" && p.slug === "aws-deploy" ? "아키텍처" : tabInfo[id].title;
             return (
               <TabsTrigger value={id} key={id} data-project-tab={id} aria-label={title}>
                 <Icon size={16} aria-hidden="true" />

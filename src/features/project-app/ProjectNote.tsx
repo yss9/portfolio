@@ -51,7 +51,7 @@ export function ProjectNote({ project, standalone, share, openSection }: {
         <button className="note-preview" onClick={() => openSection("demo")}>
           <Image src={project.preview.src} alt="" width={360} height={220} />
           <span className="evidence-copy">
-            <strong>시연 화면 보기</strong>
+            <strong>{project.slug === "aws-deploy" ? "아키텍처 보기" : "시연 화면 보기"}</strong>
             <span>{preview?.caption ?? project.preview.alt}</span>
           </span>
           <ArrowRight size={18} aria-hidden="true" />

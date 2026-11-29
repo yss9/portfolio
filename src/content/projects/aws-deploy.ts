@@ -28,18 +28,39 @@ export const awsDeploy: Project = {
   ],
 
   preview: {
-    src: "/projects/aws-deploy/architecture.png",
+    src: "/projects/aws-deploy/overview.svg",
     kind: "diagram",
     alt:
-      "CloudFront·S3 정적 사이트, ALB·EC2·RDS와 GitHub Actions 배포 경로를 연결한 AWS 구조도",
+      "브라우저에서 CloudFront·S3로 가는 정적 파일 경로와 ALB·EC2·RDS로 가는 API 경로",
   },
 
   architectureImage: {
-    src: "/projects/aws-deploy/architecture.png",
-    alt: "AWS Route 53, CloudFront, S3, ALB, EC2, RDS와 GitHub Actions CI/CD 배포 구조를 보여주는 시스템 아키텍처",
-    width: 1695,
-    height: 827,
+    src: "/projects/aws-deploy/overview.svg",
+    alt: "Route 53의 www·api 별칭과 정적 파일·할 일 API의 두 요청 경로",
+    width: 960,
+    height: 586,
   },
+
+  screenshots: [
+    {
+      src: "/projects/aws-deploy/requests.svg",
+      caption: "사용자 요청 흐름",
+      alt: "화면 파일은 CloudFront가 전달합니다. 할 일을 저장하면 브라우저가 JSON을 보내고, EC2의 Express가 PostgreSQL에 저장된 행을 응답합니다.",
+      fit: "contain",
+    },
+    {
+      src: "/projects/aws-deploy/frontend.svg",
+      caption: "프론트엔드 배포",
+      alt: "프론트 저장소의 main에 변경을 올리면 GitHub Actions가 API 주소를 넣어 빌드합니다. dist 파일을 S3에 올린 뒤 CloudFront 캐시를 무효화합니다.",
+      fit: "contain",
+    },
+    {
+      src: "/projects/aws-deploy/backend.svg",
+      caption: "백엔드 배포",
+      alt: "서버 이미지는 Docker Hub에 올립니다. 러너가 SSH로 EC2에 접속하면 EC2가 이미지를 받아 컨테이너를 교체하고 RDS 접속값을 주입합니다.",
+      fit: "contain",
+    },
+  ],
 
   highlights: ["S3·CloudFront 자동 배포", "DockerHub·EC2 자동 배포", "AWS 네트워크 장애 분석"],
 

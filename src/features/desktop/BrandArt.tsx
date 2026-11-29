@@ -102,9 +102,9 @@ export const brands: Record<string, Brand> = {
   "aws-deploy": {
     name: "AWS Deploy",
     color: "#e5dacb",
-    src: asset("aws-deploy.svg"),
-    width: 320,
-    height: 64,
+    src: "/projects/aws-deploy/overview.svg",
+    width: 960,
+    height: 586,
     iconSrc: asset("aws-deploy-icon.svg"),
     iconWidth: 96,
     iconHeight: 96,

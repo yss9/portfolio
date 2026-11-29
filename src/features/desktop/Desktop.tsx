@@ -286,7 +286,7 @@ export default function Desktop() {
       >
         <Folder open={activeId === app.id}>
           <span className="sys-icon-art" data-desktop-brand={app.icon}>
-            <BrandArt slug={app.icon} />
+            <BrandArt slug={app.icon} variant={app.icon === "aws-deploy" ? "exhibit" : "icon"} />
           </span>
         </Folder>
         <strong>{app.title}</strong>
