@@ -28,7 +28,12 @@ jobs:
       - run: npm run build
       - name: Check exported pages and media
         run: |
-          test -s out/index.html
+          cmp public/index.html out/index.html
+          grep -Fq '>Developer</h1>' out/index.html
+          for slug in potner saeroi cirgent neoulteo glople bluememories saybridge mofy aws-deploy; do
+            cmp "public/work/$slug/index.html" "out/work/$slug/index.html"
+          done
+          test -s out/gallery/exhibit.js
           grep -Fq 'PotneR' out/projects/potner/index.html
           test -s out/404.html
           test -s out/projects/potner/overview.png
@@ -107,7 +112,11 @@ jobs:
         run: |
           site="${SITE_URL%/}"
           curl --fail --silent --show-error --retry 3 "$site/" -o home.html
-          grep -Fq 'PotneR' home.html
+          grep -Fq '>Developer</h1>' home.html
+          for slug in potner saeroi cirgent neoulteo glople bluememories saybridge mofy aws-deploy; do
+            curl --fail --silent --show-error --retry 3 "$site/work/$slug/" -o project.html
+            grep -Fq 'id="panel-engineering"' project.html
+          done
           curl --fail --silent --show-error --retry 3 "$site/projects/potner" -o potner.html
           grep -Fq 'PotneR' potner.html
           curl --fail --silent --show-error --head "$site/projects/potner/overview.png"

@@ -1,11 +1,11 @@
 # 서영석 · Backend Developer Portfolio
 
-상태와 데이터 흐름을 설계한 경험을 중심으로 정리한 백엔드 개발자 포트폴리오입니다. 홈에서는 SSAFY 대표 프로젝트 두 개와 검증된 결과를 먼저 소개하고, 나머지 프로젝트는 목록에서 탐색합니다.
+첫 화면은 Developer 갤러리입니다. 프로젝트 카드나 Index에서 아홉 프로젝트의 시연, 기술 스택, 구현 사례를 열 수 있습니다. 홈은 `public/index.html`, 갤러리 자산은 `public/gallery/`, 독립 상세 문서는 `public/work/<slug>/index.html`에 있습니다.
 
 - Next.js 16 App Router
 - React 19 · TypeScript
 - Tailwind CSS v4
-- Vercel 배포
+- 운영 배포는 GitHub Actions에서 정적 파일을 빌드해 S3에 올리고 CloudFront 캐시를 갱신합니다.
 
 ## 프로젝트
 
@@ -37,13 +37,9 @@ npm run dev
 npm run build
 ```
 
-## Vercel 배포
+## 운영 배포
 
-GitHub의 `main` 브랜치가 Vercel 프로젝트에 연결되어 있습니다. `main` 브랜치가 갱신되면 Next.js 프로젝트로 자동 빌드 및 배포됩니다.
-
-- Build Command: `next build`
-- Output Directory: Next.js 기본값
-- Environment Variables: 없음
+`main`에 푸시하면 [Portfolio AWS](.github/workflows/portfolio-aws.yml)가 `AWS_STATIC_EXPORT=1`로 `out/`을 빌드하고 S3에 동기화합니다. CloudFront 캐시 갱신 후 운영 홈과 아홉 상세 주소를 확인합니다.
 
 ## 콘텐츠 구조
 

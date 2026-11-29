@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("/gallery/fonts/PretendardVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --type: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--type);
+  font-synthesis: none;
+}
+
+button, select { font-family: inherit }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@view-transition { navigation: auto }
+@media (prefers-reduced-motion: no-preference) {
+  .project-card[data-entering] { view-transition-name: project-cover }
+  .graphics-ready .project-card[data-entering] img { opacity: 1 }
+  .chapter:not([hidden]) .clip:not([hidden]) picture { view-transition-name: project-cover }
+  ::view-transition-group(project-cover) { animation-duration: 320ms }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none }
+}

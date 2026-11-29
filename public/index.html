@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko" data-view="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="서영석의 개발 포트폴리오. 프로젝트별 시연과 개발 기록.">
+  <title>프로젝트 — 서영석</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" type="font/woff2" href="/gallery/fonts/PretendardVariable.woff2" crossorigin>
+  <link rel="stylesheet" href="/gallery/typography.css">
+  <link rel="stylesheet" href="/gallery/style.css">
+  <script type="module" src="/gallery/exhibit.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">프로젝트 목록으로</a>
+  <canvas id="surface" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <nav aria-label="주 메뉴">
+      <a class="back-link" href="/">프로젝트 목록</a>
+      <a href="https://github.com/yss9" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <h1 id="home-title" tabindex="-1" lang="en">Developer</h1>
+        <div class="profile">
+          <div class="profile-tabs" role="tablist" aria-label="개발자 소개">
+            <button id="tab-info" role="tab" aria-selected="true" aria-controls="profile-info">Info</button>
+            <button id="tab-stack" role="tab" aria-selected="false" aria-controls="profile-stack" tabindex="-1">기술 스택</button>
+            <button id="tab-ai" role="tab" aria-selected="false" aria-controls="profile-ai" tabindex="-1">AI 활용 능력</button>
+          </div>
+          <section id="profile-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0">
+            <dl class="profile-list">
+              <div><dt>이름</dt><dd>서영석</dd></div>
+              <div><dt>학력</dt><dd>영남대학교 컴퓨터공학과 졸업<small>2019.03–2025.02 · 학점 3.88/4.5</small></dd></div>
+              <div><dt>교육</dt><dd>삼성청년 SW/AI 아카데미<small>삼성전자 네트워크사업부에 상주하며 CIRGENT 프론트엔드 개발</small></dd></div>
+              <div><dt>팀 수상</dt><dd>PotneR · 새로이<small>2026년 8월, 9월 SSAFY 프로젝트 우수상</small></dd></div>
+              <div><dt>자격증</dt><dd>정보처리기사<small>2024.09 취득</small></dd></div>
+              <div><dt>어학</dt><dd>TOEIC Speaking IM2 · 120/200</dd></div>
+            </dl>
+          </section>
+          <section id="profile-stack" role="tabpanel" aria-labelledby="tab-stack" tabindex="0" hidden>
+            <dl class="profile-list">
+              <div><dt>주력 기술</dt><dd>Java · Spring Boot · MySQL<small>새로이의 거래 승인, PotneR의 장치 명령과 회신을 서버에 연결했습니다.</small></dd></div>
+              <div><dt>화면 개발</dt><dd>React · TypeScript<small>CIRGENT의 판정 목록과 SVG 회로도가 같은 핀을 가리키도록 검토 화면을 개발했습니다.</small></dd></div>
+              <div><dt>배포</dt><dd>Docker · Jenkins · GitHub Actions<small>PotneR에서 기동 실패 시 이전 이미지로 복구하는 배포를 구성했습니다.</small></dd></div>
+              <div><dt>개인 학습</dt><dd>Python · LangGraph<small>Glople에서 학습한 검색 모델과 도구 호출 모델을 여행 도우미에 연결했습니다.</small></dd></div>
+            </dl>
+          </section>
+          <section id="profile-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+            <dl class="profile-list ai-examples">
+              <div><dt>설계 검토</dt><dd>PotneR의 급수 작업을 AI와 검토하면서 같은 회신이 두 번 오거나 타임아웃 뒤 도착하는 경우를 나눴습니다. 서버 테스트에서는 요청별 명령 이력과 다음 작업을 검사했습니다.</dd></div>
+              <div><dt>서비스 연동</dt><dd>새로이에서는 모델이 거래 도구를 제안합니다. 저는 사용자 문맥과 거래 상태를 서버에서 검사하고 승인한 작업만 실행하도록 연결했습니다.</dd></div>
+              <div><dt>모델 평가</dt><dd>Glople 개인 개편에서는 같은 279개 합성 질의로 E5 학습 전후의 검색 순위를 비교했습니다. 도구 호출 모델은 첫 도구 선택과 결과를 읽고 답하는 능력을 따로 평가했습니다.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <div class="gallery" id="projects" tabindex="-1" aria-label="프로젝트 카드"></div>
+      <nav class="project-index" aria-label="프로젝트 바로가기"><p lang="en">Index</p><div id="index-links"></div></nav>
+      <footer class="home-meta">
+        <span class="count" aria-label="현재 프로젝트 번호"><b></b> / <span id="project-count"></span></span>
+      </footer>
+    </section>
+    <noscript><nav aria-label="프로젝트"><ul><li><a href="/work/potner/">PotneR</a></li><li><a href="/work/saeroi/">새로이</a></li><li><a href="/work/cirgent/">CIRGENT</a></li><li><a href="/work/neoulteo/">너울터</a></li><li><a href="/work/glople/">Glople</a></li><li><a href="/work/bluememories/">BlueMemories</a></li><li><a href="/work/saybridge/">SayBridge</a></li><li><a href="/work/mofy/">MOFY</a></li><li><a href="/work/aws-deploy/">AWS Deploy</a></li></ul></nav></noscript>
+  </main>
+</body>
+</html>
