@@ -30,12 +30,14 @@ for (const project of projects) {
   image.src = project.cover;
   image.alt = project.coverAlt;
   if (!cards.length) image.fetchPriority = 'high';
-  card.setAttribute('aria-label', project.name + ' 프로젝트 상세');
+  card.setAttribute('aria-label', project.name + ' · ' + project.tagline + ' 상세');
   const caption = document.createElement('span');
   caption.className = 'card-caption';
   const name = document.createElement('strong');
   name.textContent = project.name;
-  caption.append(name);
+  const description = document.createElement('span');
+  description.textContent = project.tagline;
+  caption.append(name, description);
   card.append(picture, caption);
   const entry = link(project, 'index-link');
   entry.textContent = project.name;

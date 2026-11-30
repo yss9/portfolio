@@ -62,3 +62,25 @@
 .clip.architecture-figure {grid-template-columns:minmax(0,1fr);gap:1rem}
 .clip.architecture-figure img {max-height:none;width:100%;height:auto}
 .clip.architecture-figure a {justify-self:end;color:inherit;text-underline-offset:.22em}
+.contribution {margin:1.25rem 0}
+.contribution h2,.reflection h3 {font-size:1rem;margin:0 0 .35rem;color:var(--accent)}
+.project-links {display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;font-size:.9rem}
+.project-links a {text-decoration:underline;text-underline-offset:.25em}
+.mechanism {margin:1.5rem 0 0;max-width:43rem}
+.mechanism h4 {margin:0;font-size:1rem}
+.result-list {max-width:42rem;margin:1.25rem 0 0;border-top:1px solid var(--accent)}
+.result-list>div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;border-bottom:1px solid var(--rule);padding:.65rem 0}
+.result-list dd {color:var(--accent);font-size:1.15rem;font-weight:650;font-variant-numeric:tabular-nums}
+.conditions {margin-top:.5em;color:var(--muted);font-size:.9rem;max-width:44rem}
+.conditions summary {width:fit-content;cursor:pointer}
+.conditions p {margin-top:.4em}
+.mask-demo,.swatches {max-width:44rem;margin-top:1.2rem}
+.reflection {max-width:44rem;padding:1rem 1.2rem;background:var(--tint);line-height:1.75}
+.palette-example {max-width:40rem;margin-top:1.2rem}
+.palette-example figcaption {margin-top:.45rem}
+
+.contribution p+p {margin-top:.7em}
+.ledger {width:100%;table-layout:auto}
+
+.stack-group ul {grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.intro p+p {margin-top:.65em}
